@@ -77,6 +77,8 @@ Then open `http://localhost:3000`.
 ### Full-stack hosting (commercial)
 Deploy the `server/` Node app to a host that supports Node.js (Render, Railway, Fly.io, VPS, etc.). Set the environment variables from `server/.env.example` in your host's dashboard. The server serves the frontend and the API together.
 
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/shdwkillz/banana-bitpay-site)
+
 Ready-to-use deploy configs are included:
 - `render.yaml` — Render blueprint (import the repo; add `BITPAY_API_TOKEN` and `PUBLIC_BASE_URL` in the dashboard)
 - `Dockerfile` + `.dockerignore` — container build
