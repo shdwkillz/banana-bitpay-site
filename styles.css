@@ -1315,3 +1315,43 @@ ul { list-style: none; margin: 0; padding: 0; }
     grid-template-columns: 1fr;
   }
 }
+/* ===========================
+   INVOICE / FULL-STACK BLOCK
+   =========================== */
+.invoice-divider {
+  height: 1px;
+  background: var(--line);
+  margin: 24px 0;
+}
+.card-subsection {
+  margin-top: 4px;
+}
+.invoice-meta-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+}
+.invoice-meta-item strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+.invoice-open-link {
+  margin-left: auto;
+  color: var(--banana);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  opacity: 0.5;
+  pointer-events: none;
+}
+.invoice-open-link.ready {
+  opacity: 1;
+  pointer-events: auto;
+}
+.invoice-open-link:hover {
+  color: #fde68a;
+}

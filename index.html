@@ -38,14 +38,14 @@
       <div class="hero-copy">
         <p class="eyebrow">
           <span class="eyebrow-dot"></span>
-          Open-source Bitcoin toolkit
+          Full-stack commercial Bitcoin app
         </p>
-        <h1>Your Bitcoin hub, <span class="text-gradient">peeled &amp; ready.</span></h1>
+        <h1>Your Bitcoin business hub, <span class="text-gradient">peeled &amp; ready.</span></h1>
         <p class="hero-lead">
-          BananaBit is a free, MIT-licensed dashboard template that brings
-          <strong>BitPay payment tools</strong>, a <strong>mining simulator</strong>,
-          and <strong>GitHub integration</strong> into one clean website you can own,
-          customize, and deploy in minutes.
+          BananaBit is a full-stack, MIT-licensed commercial dashboard that brings
+          <strong>BitPay invoicing</strong>, <strong>wallet payment tools</strong>, a
+          <strong>mining simulator</strong>, and <strong>GitHub integration</strong>
+          into one clean app you can own, customize, and deploy.
         </p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#start">Get started free</a>
@@ -187,6 +187,58 @@
               <div class="output-value-wrap">
                 <code class="output-value" id="bitpayLink">â€”</code>
                 <button class="copy-btn" data-copy="bitpayLink" aria-label="Copy BitPay link">Copy</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="invoice-divider"></div>
+
+          <div class="card-subsection">
+            <div class="card-header" style="margin-bottom:8px;">
+              <h3 style="font-size:1.1rem;">Create BitPay invoice (full-stack)</h3>
+              <span class="card-tag" id="bitpayModeTag">Server</span>
+            </div>
+            <p class="card-desc" style="margin-bottom:16px;">Use the built-in server to create a real BitPay invoice. Requires <code>BITPAY_API_TOKEN</code> in <code>server/.env</code>.</p>
+
+            <div class="field-row">
+              <label class="field">
+                <span class="field-label">Invoice amount</span>
+                <input class="field-input" id="invoiceAmount" type="number" min="0" step="0.01" placeholder="25.00" value="25.00">
+              </label>
+              <label class="field">
+                <span class="field-label">Currency</span>
+                <select class="field-input field-select" id="invoiceCurrency">
+                  <option value="USD" selected>USD</option>
+                  <option value="EUR">EUR</option>
+                  <option value="GBP">GBP</option>
+                  <option value="CAD">CAD</option>
+                  <option value="AUD">AUD</option>
+                  <option value="BTC">BTC</option>
+                </select>
+              </label>
+            </div>
+            <label class="field">
+              <span class="field-label">Item / description</span>
+              <input class="field-input" id="invoiceDesc" type="text" placeholder="BananaBit service payment" maxlength="100">
+            </label>
+            <button class="btn btn-ghost btn-full" id="createInvoiceBtn" type="button">Create BitPay invoice</button>
+            <p class="form-note" id="invoiceNote" role="status" aria-live="polite"></p>
+
+            <div class="output-block" id="invoiceOutput" style="padding-top:12px;">
+              <div class="output-row">
+                <div class="output-meta">
+                  <span class="output-label">Invoice URL</span>
+                  <span class="output-hint">BitPay hosted checkout</span>
+                </div>
+                <div class="output-value-wrap">
+                  <code class="output-value" id="invoiceUrl">?</code>
+                  <button class="copy-btn" data-copy="invoiceUrl" aria-label="Copy invoice URL">Copy</button>
+                </div>
+              </div>
+              <div class="invoice-meta-row">
+                <span class="invoice-meta-item">Status: <strong id="invoiceStatus">?</strong></span>
+                <span class="invoice-meta-item">ID: <strong id="invoiceId">?</strong></span>
+                <a class="invoice-open-link" id="invoiceOpenLink" href="#" target="_blank" rel="noopener noreferrer" aria-disabled="true">Open invoice</a>
               </div>
             </div>
           </div>

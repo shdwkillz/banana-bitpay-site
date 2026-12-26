@@ -613,6 +613,123 @@
   }
 
   // -------------------------
+  // BitPay invoice (full-stack)
+  // -------------------------
+  async function fetchServerConfig() {
+    try {
+      const res = await fetch('/api/config', { headers: { 'Accept': 'application/json' } });
+      if (!res.ok) return null;
+      return await res.json();
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function setInvoiceOutput({ url, status, id }) {
+    const urlEl = $('invoiceUrl');
+    const statusEl = $('invoiceStatus');
+    const idEl = $('invoiceId');
+    const openLink = $('invoiceOpenLink');
+    if (urlEl) urlEl.textContent = url || '?';
+    if (statusEl) statusEl.textContent = status || '?';
+    if (idEl) idEl.textContent = id || '?';
+    if (openLink) {
+      if (url) {
+        openLink.href = url;
+        openLink.setAttribute('aria-disabled', 'false');
+        openLink.classList.add('ready');
+      } else {
+        openLink.href = '#';
+        openLink.setAttribute('aria-disabled', 'true');
+        openLink.classList.remove('ready');
+      }
+    }
+  }
+
+  async function initBitPayInvoice() {
+    const btn = $('createInvoiceBtn');
+    const note = $('invoiceNote');
+    const amountEl = $('invoiceAmount');
+    const currencyEl = $('invoiceCurrency');
+    const descEl = $('invoiceDesc');
+    const modeTag = $('bitpayModeTag');
+    if (!btn) return;
+
+    // Detect server mode
+    const config = await fetchServerConfig();
+    const hasServer = !!(config && config.ok);
+    const configured = !!(config && config.bitpayConfigured);
+
+    if (modeTag) {
+      if (hasServer && configured) {
+        modeTag.textContent = 'Live server';
+        modeTag.className = 'card-tag card-tag--green';
+      } else if (hasServer && !configured) {
+        modeTag.textContent = 'Server (setup needed)';
+        modeTag.className = 'card-tag';
+      } else {
+        modeTag.textContent = 'Static mode';
+        modeTag.className = 'card-tag';
+      }
+    }
+
+    if (!hasServer) {
+      setNote(note, 'Static hosting detected. Run the included server (npm install && npm start in /server) to create real BitPay invoices.', '');
+    } else if (!configured) {
+      setNote(note, 'Server detected, but BITPAY_API_TOKEN is not set. Add it to server/.env to enable real invoice creation.', '');
+    } else {
+      setNote(note, 'Server connected. Ready to create BitPay invoices.', 'success');
+    }
+
+    btn.addEventListener('click', async () => {
+      const amount = parseFloat(amountEl ? amountEl.value : '');
+      const currency = currencyEl ? currencyEl.value : 'USD';
+      const itemDesc = descEl ? descEl.value.trim() : '';
+
+      if (!Number.isFinite(amount) || amount <= 0) {
+        setNote(note, 'Enter a valid invoice amount greater than 0.', 'error');
+        if (amountEl) amountEl.focus();
+        return;
+      }
+
+      if (!hasServer) {
+        setNote(note, 'Invoice creation requires the BananaBit server. Run locally: cd server && npm install && npm start.', 'error');
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = 'Creating invoice...';
+      setNote(note, 'Creating BitPay invoice...', '');
+
+      try {
+        const res = await fetch('/api/bitpay/invoice', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({ amount, currency, itemDesc: itemDesc || 'BananaBit payment' })
+        });
+        const data = await res.json().catch(() => ({}));
+
+        if (!res.ok || !data.ok) {
+          const msg = data && data.error ? data.error : `Invoice creation failed (${res.status})`;
+          setNote(note, msg, 'error');
+          setInvoiceOutput({ url: '', status: 'error', id: '' });
+          return;
+        }
+
+        const inv = data.invoice || {};
+        setInvoiceOutput({ url: inv.url || '', status: inv.status || 'new', id: inv.id || '' });
+        setNote(note, 'Invoice created successfully. Open or share the invoice URL.', 'success');
+      } catch (err) {
+        console.error(err);
+        setNote(note, 'Could not reach the server. Make sure the BananaBit server is running.', 'error');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Create BitPay invoice';
+      }
+    });
+  }
+
+  // -------------------------
   // Init
   // -------------------------
   function init() {
@@ -621,6 +738,7 @@
     initChecklist();
     initSimulator();
     initGitHub();
+    initBitPayInvoice();
     initAnchorOffset();
   }
 
