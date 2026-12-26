@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -27,8 +27,9 @@
       <a href="#wallet">Wallet</a>
       <a href="#mining">Mining Sim</a>
       <a href="#github">GitHub</a>
+      <a href="#plans">Plans</a>
       <a href="#start">Get Started</a>
-      <a class="nav-cta" href="https://github.com/" target="_blank" rel="noopener noreferrer" id="navRepoLink">View on GitHub</a>
+      <a class="nav-cta" href="https://github.com/shdwkillz/banana-bitpay-site" target="_blank" rel="noopener noreferrer" id="navRepoLink">View on GitHub</a>
     </nav>
   </header>
 
@@ -48,7 +49,7 @@
           into one clean app you can own, customize, and deploy.
         </p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="#start">Get started free</a>
+          <a class="btn btn-primary" href="#plans">See plans &amp; access</a>
           <a class="btn btn-ghost" href="#mining">Explore the dashboard</a>
         </div>
         <div class="hero-trust">
@@ -58,7 +59,7 @@
           </div>
           <div class="trust-item">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 7h8M8 12h5M8 17h3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><rect x="4" y="3" width="16" height="18" rx="2" stroke="currentColor" stroke-width="1.6"/></svg>
-            <span>No backend needed</span>
+            <span>Optional full-stack server</span>
           </div>
           <div class="trust-item">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.6"/><path d="M8 12l3 3 5-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
@@ -474,6 +475,73 @@
       </div>
     </section>
 
+    <!-- PLANS / UPSELL -->
+    <section class="section" id="plans">
+      <div class="section-header">
+        <p class="eyebrow"><span class="eyebrow-dot"></span>Plans &amp; access</p>
+        <h2>Start free. Upgrade when you need managed Bitcoin payments.</h2>
+        <p class="section-lead">The core dashboard is <strong>free forever under the MIT license</strong> ? self-host it, edit it, sell it. Paid tiers add a managed full-stack server, real BitPay invoicing setup, webhook handling, custom branding, and direct support.</p>
+      </div>
+
+      <div class="steps-grid plans-grid">
+        <div class="step-card plan-card">
+          <p class="plan-tier">Community</p>
+          <p class="plan-price">$0 <span>/ forever</span></p>
+          <p class="plan-tagline">Own the code, run it yourself.</p>
+          <ul class="plan-list">
+            <li>Static dashboard + full source (MIT)</li>
+            <li>BitPay-friendly payment URI &amp; shareable links</li>
+            <li>Wallet setup checklist &amp; safety guidance</li>
+            <li>Mining metrics simulator (demo)</li>
+            <li>Live GitHub repository stats</li>
+            <li>Free GitHub Pages deployment</li>
+          </ul>
+          <a class="btn btn-ghost btn-full" href="#start">Start free</a>
+        </div>
+
+        <div class="step-card plan-card plan-card--featured">
+          <p class="plan-badge">Most popular</p>
+          <p class="plan-tier">Pro</p>
+          <p class="plan-price">$49 <span>/ month</span></p>
+          <p class="plan-tagline">Managed full-stack BitPay invoicing.</p>
+          <ul class="plan-list">
+            <li>Everything in Community</li>
+            <li>Managed Node server + real BitPay invoice API</li>
+            <li>Webhook receiver &amp; payment status tracking</li>
+            <li>Custom domain + branded checkout</li>
+            <li>Deployment, token setup &amp; monitoring</li>
+            <li>Priority email support</li>
+          </ul>
+          <a class="btn btn-primary btn-full" href="https://github.com/shdwkillz/banana-bitpay-site/issues/new?template=access_request.yml&labels=pro-access&title=Pro%20access%20request" target="_blank" rel="noopener noreferrer">Request Pro access</a>
+        </div>
+
+        <div class="step-card plan-card">
+          <p class="plan-tier">Enterprise</p>
+          <p class="plan-price">Custom</p>
+          <p class="plan-tagline">For merchants, platforms &amp; teams.</p>
+          <ul class="plan-list">
+            <li>Everything in Pro</li>
+            <li>Multi-merchant / multi-store support</li>
+            <li>Verified webhook signatures &amp; order ledger</li>
+            <li>Role-based API access &amp; audit logs</li>
+            <li>Dedicated infrastructure &amp; SLA</li>
+            <li>Custom integrations &amp; onboarding</li>
+          </ul>
+          <a class="btn btn-ghost btn-full" href="https://github.com/shdwkillz/banana-bitpay-site/issues/new?template=access_request.yml&labels=enterprise&title=Enterprise%20access%20request" target="_blank" rel="noopener noreferrer">Request Enterprise access</a>
+        </div>
+      </div>
+
+      <div class="upsell-banner">
+        <div>
+          <p class="upsell-title">Need your BitPay merchant flow live this week?</p>
+          <p class="upsell-text">We'll deploy the server, connect your BitPay API token, verify webhooks, and brand the checkout ? no keys ever leave your control.</p>
+        </div>
+        <a class="btn btn-primary" href="https://github.com/shdwkillz/banana-bitpay-site/issues/new?template=access_request.yml&labels=access-request&title=Access%20request" target="_blank" rel="noopener noreferrer">Request access</a>
+      </div>
+
+      <p class="upsell-footnote">Honest note: upgrading does <strong>not</strong> buy mining rewards or guaranteed earnings. The mining feature is an educational simulation; real Bitcoin mining requires hardware and electricity. Paid plans cover software configuration, hosting, and support only.</p>
+    </section>
+
     <!-- GET STARTED -->
     <section class="section section--dark" id="start">
       <div class="section-header">
@@ -542,12 +610,14 @@ https://&lt;username&gt;.github.io/&lt;repo&gt;/
         </div>
         <div class="footer-col">
           <h4>Legal</h4>
+          <a href="docs/FAQ.md">FAQ</a>
           <a href="LICENSE">MIT License</a>
         </div>
       </div>
     </div>
     <div class="footer-bottom">
-      <p>Â© 2026 BananaBit. Released under the <a href="LICENSE">MIT License</a>.</p>
+      <p>Â© 2026 BananaBit. Released under the <a href="docs/FAQ.md">FAQ</a>
+          <a href="LICENSE">MIT License</a>.</p>
       <p><strong>Disclaimer:</strong> This site is a template/demo. The mining feature is a simulation only and does not mine real Bitcoin or generate income. Nothing here is financial advice.</p>
     </div>
   </footer>

@@ -1355,3 +1355,121 @@ ul { list-style: none; margin: 0; padding: 0; }
 .invoice-open-link:hover {
   color: #fde68a;
 }
+
+/* ===========================
+   PLANS / UPSELL
+   =========================== */
+.plans-grid {
+  align-items: stretch;
+}
+.plan-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+.plan-card--featured {
+  background: linear-gradient(180deg, #23202a 0%, #1a1b22 100%);
+  border-color: rgba(247, 147, 26, 0.55);
+  box-shadow: 0 24px 60px rgba(247, 147, 26, 0.1);
+}
+.plan-badge {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #1a1100;
+  background: linear-gradient(135deg, #f7931a, #f7c948);
+}
+.plan-tier {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--banana);
+  margin-bottom: 12px;
+}
+.plan-price {
+  font-size: 2.4rem;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+.plan-price span {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--ink-muted);
+  letter-spacing: 0;
+}
+.plan-tagline {
+  font-size: 0.92rem;
+  color: var(--ink-muted);
+  margin-bottom: 22px;
+  min-height: 2.6em;
+}
+.plan-list {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  margin-bottom: 28px;
+  flex: 1;
+}
+.plan-list li {
+  position: relative;
+  padding-left: 24px;
+  font-size: 0.88rem;
+  color: #d6d7dc;
+  line-height: 1.55;
+}
+.plan-list li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 6px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(247, 147, 26, 0.2);
+  border: 2px solid var(--btc);
+}
+.plan-card--featured .plan-list li::before {
+  background: var(--btc);
+}
+.upsell-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  flex-wrap: wrap;
+  margin-top: 32px;
+  padding: 32px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, rgba(247, 147, 26, 0.14) 0%, rgba(247, 201, 72, 0.06) 100%);
+  border: 1px solid rgba(247, 147, 26, 0.3);
+}
+.upsell-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+.upsell-text {
+  font-size: 0.92rem;
+  color: var(--ink-muted);
+  max-width: 720px;
+  line-height: 1.7;
+}
+.upsell-footnote {
+  margin-top: 20px;
+  font-size: 0.82rem;
+  color: var(--ink-dim);
+  line-height: 1.7;
+}
+.upsell-footnote strong { color: var(--ink-muted); }

@@ -1,0 +1,70 @@
+name: Request access / commercial plan
+description: Request Pro or Enterprise access, managed deployment, or BitPay server setup.
+title: "[Access Request] "
+labels: ["access-request"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for your interest in BananaBit!
+
+        **Never paste private keys, seed phrases, or API tokens in this issue.**
+        Only share a public Bitcoin address if needed, and provide secrets through a secure channel after approval.
+
+  - type: dropdown
+    id: tier
+    attributes:
+      label: Which plan are you interested in?
+      options:
+        - Pro ($49/month managed full-stack)
+        - Enterprise (custom)
+        - Managed deployment / BitPay setup only
+        - General access question
+    validations:
+      required: true
+
+  - type: input
+    id: contact
+    attributes:
+      label: Contact email
+      placeholder: you@example.com
+    validations:
+      required: true
+
+  - type: input
+    id: business
+    attributes:
+      label: Business / project name
+      placeholder: My Store
+    validations:
+      required: false
+
+  - type: textarea
+    id: usecase
+    attributes:
+      label: What do you want to build or run?
+      description: Describe your use case, expected payment volume, and whether you already have a BitPay merchant account.
+      placeholder: "We sell digital goods and want to accept BTC via BitPay invoices..."
+    validations:
+      required: true
+
+  - type: dropdown
+    id: hosting
+    attributes:
+      label: Preferred hosting
+      options:
+        - Render (recommended, has free tier)
+        - Fly.io
+        - Railway / other Node host
+        - Self-hosted (I just need setup help)
+        - Not sure yet
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: acknowledgement
+    attributes:
+      label: Safety acknowledgement
+      options:
+        - label: I understand the mining feature is a simulation only and I will not share private keys or seed phrases.
+          required: true

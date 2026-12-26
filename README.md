@@ -1,100 +1,122 @@
-# BananaBit
+# BananaBit 🍌₿
 
-BananaBit is a full-stack, open-source Bitcoin commercial dashboard you can host yourself. It includes:
+**A full-stack, MIT-licensed commercial Bitcoin payments dashboard.**
 
-- **BitPay invoicing (full-stack)** ? create real BitPay invoices from the built-in server (`/api/bitpay/invoice`) using your merchant token.
-- **BitPay-friendly payment tools** ? generate a Bitcoin payment URI and a shareable BitPay-style checkout link from your public wallet address.
-- **Mining simulator** ? a visual, educational demo of hashrate/reward metrics (no real mining, no real income).
-- **GitHub integration** ? load live public repository stats from the GitHub API.
-- **Static + server modes** ? run as a static site (GitHub Pages) or as a full-stack Node/Express app for real invoice creation.
+BananaBit lets you accept Bitcoin payments via BitPay, generate BIP-21 payment URIs from any public wallet address, explore mining metrics with an educational simulator, and display live GitHub repository stats — all from one clean, self-hostable app.
 
-> **Important:** This project is a template/demo. The mining feature is a **simulation only** and does not mine real Bitcoin or generate income. Nothing in this project is financial advice.
+🌐 **Live demo:** https://shdwkillz.github.io/banana-bitpay-site/  
+📦 **Full-stack repo:** https://github.com/shdwkillz/banana-bitpay-site  
+🖥️ **Standalone server repo:** https://github.com/shdwkillz/banana-bitpay-server  
+📚 **Docs:** [Commercial & Plans](docs/COMMERCIAL.md) · [API Reference](docs/API.md) · [Architecture](docs/ARCHITECTURE.md) · [Security](docs/SECURITY.md) · [FAQ](docs/FAQ.md)
 
-## What's included
+> **Honest note:** The mining feature is an **educational simulation only**. It does not mine real Bitcoin, connect to hardware, or generate income. BananaBit is a payments/dashboard tool, not an investment or earning product. Nothing here is financial advice.
 
-- `index.html` ? the site layout and content
-- `styles.css` ? the theme and responsive styles
-- `app.js` ? dashboard logic (payment builder, simulator, GitHub lookup, invoice UI)
-- `assets/favicon.svg` ? site icon
-- `server/` ? Node/Express full-stack server (BitPay invoice API + static hosting)
-- `.github/workflows/pages.yml` ? GitHub Pages deployment workflow
-- `LICENSE` ? MIT license
+---
 
-## Quick start (static)
+## What's inside
 
-Because this is a static site, you can open `index.html` directly in a browser. For the best experience (and to avoid any browser restrictions), serve it locally:
+| Area | What it does | Mode |
+| --- | --- | --- |
+| **Payment request builder** | Enter a public BTC address + amount → get a `bitcoin:` URI and a shareable BitPay-style checkout link | Static |
+| **Wallet setup checklist** | 4-step self-custody onboarding with local progress | Static |
+| **Mining simulator** | Interactive hashrate/earnings/blocks dashboard + live log (**demo numbers only**) | Static |
+| **GitHub integration** | Enter `owner/repo` or a GitHub URL → live stars, forks, issues, language, latest commit | Static |
+| **BitPay invoice API** | `POST /api/bitpay/invoice` creates real BitPay invoices using your server-side merchant token | Full-stack |
+| **Webhook endpoint** | `POST /api/bitpay/webhook` receiver stub (add signature verification in production) | Full-stack |
+| **Plans & access** | Community (free), Pro, Enterprise tiers + GitHub access-request form | Static |
+
+See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the full system diagram and file map.
+
+---
+
+## Plans & access
+
+| Tier | Price | What you get |
+| --- | --- | --- |
+| **Community** | $0 / forever | Complete MIT-licensed source, static dashboard, payment URI builder, simulator, GitHub stats, self-hosting |
+| **Pro** | $49 / month | Everything in Community + managed full-stack server, real BitPay invoice setup, webhook handling, custom branding/domain, priority support |
+| **Enterprise** | Custom | Multi-merchant support, verified webhooks + order ledger, role-based API access, dedicated infra + SLA |
+
+👉 **Request access:** https://github.com/shdwkillz/banana-bitpay-site/issues/new?template=access_request.yml
+
+Full details in [docs/COMMERCIAL.md](docs/COMMERCIAL.md). Upgrading never promises mining rewards or profit — paid tiers only cover deployment, configuration, hosting, and support.
+
+---
+
+## Quick start (static, free)
+
+Open `index.html` in a browser, or serve it locally:
 
 ```bash
-# Option A: Python
 python -m http.server 8000
-
-# Option B: Node (npx)
+# or
 npx serve .
 ```
 
-Then open `http://localhost:8000`.
+Then visit `http://localhost:8000`.
 
-## Full-stack mode (real BitPay invoices)
-
-Use this mode for commercial payment flows where you want the app to create BitPay invoices server-side.
+## Quick start (full-stack / real BitPay invoices)
 
 ```bash
 cd server
 npm install
 cp .env.example .env
-# Edit .env and set BITPAY_API_TOKEN=...
+# Edit .env: set BITPAY_API_TOKEN=your_merchant_token and BITPAY_ENV=test|prod
 npm start
 ```
 
-Then open `http://localhost:3000`.
+Visit `http://localhost:3000`. The UI automatically detects server mode and enables the "Create BitPay invoice" form.
 
-### Server API
+**Server endpoints:** `GET /api/health`, `GET /api/config`, `POST /api/bitpay/invoice`, `POST /api/bitpay/webhook`, `POST /api/validate-address` — full examples in [docs/API.md](docs/API.md).
 
-- `GET /api/health` ? server status
-- `GET /api/config` ? safe public config (no secrets)
-- `POST /api/bitpay/invoice` ? create a BitPay invoice (requires `BITPAY_API_TOKEN`)
-- `POST /api/bitpay/webhook` ? webhook receiver (verify signatures in production)
+> 🔒 Never expose `BITPAY_API_TOKEN` in frontend code or commit `.env`. See [docs/SECURITY.md](docs/SECURITY.md).
 
-**Security:** Never put your BitPay API token in frontend code. Keep it in `server/.env`.
-
-## Make it yours
-
-1. **Add your Bitcoin address** in the Wallet section of the site (or edit the default in `index.html`).
-2. **Configure BitPay** by setting `BITPAY_API_TOKEN` in `server/.env` for real invoice creation.
-3. **Point the GitHub card at your repo** by entering `your-username/your-repo` in the GitHub section.
-4. **Customize the branding** in `index.html` and `styles.css` (name, colors, copy).
+---
 
 ## Deploy
 
-### GitHub Pages (static mode, free)
-1. Push this project to GitHub.
-2. In your GitHub repository, go to **Settings ? Pages**.
-3. Under **Build and deployment**, set **Source** to **GitHub Actions**.
-4. The included workflow (`.github/workflows/pages.yml`) will deploy the site automatically.
-
-> Note: GitHub Pages hosts the static frontend only. The "Create BitPay invoice" button requires the Node server.
-
-### Full-stack hosting (commercial)
-Deploy the `server/` Node app to a host that supports Node.js (Render, Railway, Fly.io, VPS, etc.). Set the environment variables from `server/.env.example` in your host's dashboard. The server serves the frontend and the API together.
-
 [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/shdwkillz/banana-bitpay-site)
 
-Ready-to-use deploy configs are included:
-- `render.yaml` — Render blueprint (import the repo; add `BITPAY_API_TOKEN` and `PUBLIC_BASE_URL` in the dashboard)
-- `Dockerfile` + `.dockerignore` — container build
-- A standalone API-only repo also exists at [shdwkillz/banana-bitpay-server](https://github.com/shdwkillz/banana-bitpay-server) with `render.yaml`, `fly.toml`, and `Dockerfile`.
+- **Static (free):** Push to GitHub → **Settings → Pages → Build and deployment → Source: GitHub Actions**. The included `.github/workflows/pages.yml` publishes the frontend to `https://<username>.github.io/<repo>/`.
+- **Full-stack (commercial):** Import this repo into Render (`render.yaml` configures it automatically), deploy `Dockerfile` to any container host, or use the standalone [banana-bitpay-server](https://github.com/shdwkillz/banana-bitpay-server) repo (`render.yaml`, `fly.toml`, `Dockerfile`).
 
-## BitPay notes
+---
 
-- The **payment request builder** generates a standard `bitcoin:` URI and a shareable BitPay-style checkout link based on the address and amount you enter.
-- For real merchant/payment processing (invoices, webhooks, settlement), use the server endpoint with your official [BitPay API](https://developer.bitpay.com/) token. For production, verify webhook signatures and persist order state.
+## Project structure
+
+```
+.
+├── index.html                          # Landing page + dashboard UI
+├── styles.css                          # Responsive theme & plans styles
+├── app.js                              # Frontend logic
+├── assets/favicon.svg                  # Icon
+├── server/
+│   ├── index.js                        # Express server + BitPay API
+│   ├── package.json / package-lock.json
+│   └── .env.example                    # Environment template
+├── docs/
+│   ├── COMMERCIAL.md                   # Plans, upsell, access process
+│   ├── API.md                          # Endpoint reference
+│   ├── ARCHITECTURE.md                 # How it works + file map
+│   ├── SECURITY.md                     # Production checklist
+│   └── FAQ.md                          # Honest answers
+├── .github/workflows/pages.yml         # GitHub Pages deploy
+├── .github/ISSUE_TEMPLATE/access_request.yml
+├── render.yaml                         # Render full-stack blueprint
+├── Dockerfile                          # Container build
+├── LICENSE                             # MIT
+└── README.md
+```
+
+---
 
 ## Safety & disclaimer
 
-- **Never share your private keys or recovery phrase.** This site only uses your public receiving address.
-- The mining dashboard is a **simulation for educational/UI purposes only**. It does not connect to mining hardware, does not mine cryptocurrency, and does not generate real earnings.
-- This project is provided "as is" without warranty. See the [MIT License](LICENSE).
+- **Never share your wallet private keys or recovery phrase.** Only a public receiving address is used.
+- BitPay invoice creation requires your own approved BitPay merchant account; verify webhook signatures and persist order state in production.
+- The mining dashboard is a **simulation** for educational/UI purposes only — no real mining, no earnings, no returns.
+- Software is provided "as is" without warranty under the [MIT License](LICENSE).
 
 ## License
 
-[MIT](LICENSE) ? 2026 BananaBit Contributors
+[MIT](LICENSE) © 2026 BananaBit Contributors — free for commercial use.
