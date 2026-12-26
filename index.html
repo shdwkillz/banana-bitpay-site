@@ -1,0 +1,506 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="BananaBit â€” a Bitcoin dashboard template with BitPay payment tools, a mining simulator, and GitHub integration. Open source under MIT license.">
+  <title>BananaBit â€” Bitcoin Dashboard & BitPay Tools</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-glow page-glow--a"></div>
+  <div class="page-glow page-glow--b"></div>
+
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="BananaBit home">
+      <span class="brand-mark" aria-hidden="true">â‚¿</span>
+      <span class="brand-name">Banana<span class="brand-accent">Bit</span></span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="siteNav">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="site-nav" id="siteNav">
+      <a href="#wallet">Wallet</a>
+      <a href="#mining">Mining Sim</a>
+      <a href="#github">GitHub</a>
+      <a href="#start">Get Started</a>
+      <a class="nav-cta" href="https://github.com/" target="_blank" rel="noopener noreferrer" id="navRepoLink">View on GitHub</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          Open-source Bitcoin toolkit
+        </p>
+        <h1>Your Bitcoin hub, <span class="text-gradient">peeled &amp; ready.</span></h1>
+        <p class="hero-lead">
+          BananaBit is a free, MIT-licensed dashboard template that brings
+          <strong>BitPay payment tools</strong>, a <strong>mining simulator</strong>,
+          and <strong>GitHub integration</strong> into one clean website you can own,
+          customize, and deploy in minutes.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#start">Get started free</a>
+          <a class="btn btn-ghost" href="#mining">Explore the dashboard</a>
+        </div>
+        <div class="hero-trust">
+          <div class="trust-item">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3 7.5-7 9-4-1.5-7-4-7-9V6l7-3z" stroke="currentColor" stroke-width="1.6"/><path d="M9 12l2 2 4-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            <span>MIT Licensed</span>
+          </div>
+          <div class="trust-item">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 7h8M8 12h5M8 17h3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><rect x="4" y="3" width="16" height="18" rx="2" stroke="currentColor" stroke-width="1.6"/></svg>
+            <span>No backend needed</span>
+          </div>
+          <div class="trust-item">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.6"/><path d="M8 12l3 3 5-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            <span>You own it</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-panel" aria-label="Live dashboard preview">
+        <div class="panel-card panel-card--main">
+          <div class="panel-top">
+            <span class="panel-label">Portfolio snapshot</span>
+            <span class="live-badge"><span class="live-dot"></span>Live demo</span>
+          </div>
+          <div class="balance-display">
+            <p class="balance-label">Simulated balance</p>
+            <p class="balance-value"><span id="heroBtc">0.00000000</span> <span class="balance-unit">BTC</span></p>
+            <p class="balance-fiat">â‰ˆ <span id="heroUsd">$0.00</span> USD <span class="balance-note">(demo rate)</span></p>
+          </div>
+          <div class="mini-stats">
+            <div class="mini-stat">
+              <p class="mini-stat-label">Hashrate</p>
+              <p class="mini-stat-value" id="heroHashrate">0 H/s</p>
+            </div>
+            <div class="mini-stat">
+              <p class="mini-stat-label">Status</p>
+              <p class="mini-stat-value status-idle" id="heroStatus">Idle</p>
+            </div>
+            <div class="mini-stat">
+              <p class="mini-stat-label">Network</p>
+              <p class="mini-stat-value">Bitcoin</p>
+            </div>
+          </div>
+          <div class="hash-visual" id="hashVisual" aria-hidden="true">
+            <div class="hash-bar"></div><div class="hash-bar"></div><div class="hash-bar"></div>
+            <div class="hash-bar"></div><div class="hash-bar"></div><div class="hash-bar"></div>
+            <div class="hash-bar"></div><div class="hash-bar"></div><div class="hash-bar"></div>
+            <div class="hash-bar"></div><div class="hash-bar"></div><div class="hash-bar"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES STRIP -->
+    <section class="features-strip" aria-label="Key features">
+      <div class="feature-pill">
+        <div class="feature-pill-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2.5" stroke="#F7931A" stroke-width="1.6"/><path d="M16 12h2" stroke="#F7931A" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </div>
+        <div>
+          <p class="feature-pill-title">BitPay-ready</p>
+          <p class="feature-pill-text">Generate payment requests and wallet links.</p>
+        </div>
+      </div>
+      <div class="feature-pill">
+        <div class="feature-pill-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 16l4-5 4 3 4-7 4 5" stroke="#F7931A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 20h16" stroke="#F7931A" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </div>
+        <div>
+          <p class="feature-pill-title">Mining simulator</p>
+          <p class="feature-pill-text">Visualize hashrate and earnings safely.</p>
+        </div>
+      </div>
+      <div class="feature-pill">
+        <div class="feature-pill-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 19c-4 1-4-2-5.5-2.5M14.5 21v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 00-1.3-3.2 4.2 4.2 0 00-.1-3.2S17.1 2.8 14.5 4.5a12.3 12.3 0 00-6.2 0C5.7 2.8 4.7 3.1 4.7 3.1a4.2 4.2 0 00-.1 3.2A4.6 4.6 0 003.3 9.5c0 4.6 2.7 5.7 5.5 6-.6.5-.6 1.2-.5 2V21" stroke="#F7931A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div>
+          <p class="feature-pill-title">GitHub integrated</p>
+          <p class="feature-pill-text">Connect your repo and track it live.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- WALLET / BITPAY SECTION -->
+    <section class="section" id="wallet">
+      <div class="section-header">
+        <p class="eyebrow"><span class="eyebrow-dot"></span>Wallet &amp; payments</p>
+        <h2>BitPay-friendly payment tools.</h2>
+        <p class="section-lead">Create a Bitcoin payment request link from your wallet address. Share it with anyone to request a payment â€” compatible with BitPay-style checkout flows.</p>
+      </div>
+
+      <div class="two-col">
+        <div class="card">
+          <div class="card-header">
+            <h3>Payment request builder</h3>
+            <span class="card-tag">Tool</span>
+          </div>
+          <p class="card-desc">Enter your Bitcoin address and an amount to generate a payment URI and a BitPay-style checkout link you can share.</p>
+
+          <label class="field">
+            <span class="field-label">Your Bitcoin wallet address</span>
+            <input class="field-input" id="walletAddress" type="text" placeholder="bc1q... or 1... or 3..." autocomplete="off" spellcheck="false">
+          </label>
+
+          <div class="field-row">
+            <label class="field">
+              <span class="field-label">Amount (BTC)</span>
+              <input class="field-input" id="paymentAmount" type="number" min="0" step="0.0001" placeholder="0.001" value="0.001">
+            </label>
+            <label class="field">
+              <span class="field-label">Label (optional)</span>
+              <input class="field-input" id="paymentLabel" type="text" placeholder="BananaBit payment" maxlength="60">
+            </label>
+          </div>
+
+          <button class="btn btn-primary btn-full" id="generatePaymentBtn">Generate payment request</button>
+          <p class="form-note" id="walletNote" role="status" aria-live="polite"></p>
+
+          <div class="output-block" id="paymentOutput">
+            <div class="output-row">
+              <div class="output-meta">
+                <span class="output-label">Bitcoin URI</span>
+                <span class="output-hint">For wallets</span>
+              </div>
+              <div class="output-value-wrap">
+                <code class="output-value" id="bitcoinUri">â€”</code>
+                <button class="copy-btn" data-copy="bitcoinUri" aria-label="Copy Bitcoin URI">Copy</button>
+              </div>
+            </div>
+            <div class="output-row">
+              <div class="output-meta">
+                <span class="output-label">BitPay checkout link</span>
+                <span class="output-hint">Shareable</span>
+              </div>
+              <div class="output-value-wrap">
+                <code class="output-value" id="bitpayLink">â€”</code>
+                <button class="copy-btn" data-copy="bitpayLink" aria-label="Copy BitPay link">Copy</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card card--accent">
+          <div class="card-header">
+            <h3>Wallet setup checklist</h3>
+            <span class="card-tag card-tag--green">Free</span>
+          </div>
+          <p class="card-desc">New to Bitcoin? Follow these steps to get a real wallet you control, then plug your address in here.</p>
+
+          <ul class="checklist" id="walletChecklist">
+            <li class="checklist-item">
+              <button class="check" data-check="0" aria-pressed="false" aria-label="Mark step 1 complete">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5 9-10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+              <div>
+                <p class="check-title">Create a wallet you control</p>
+                <p class="check-text">Use a trusted wallet app (such as BitPay Wallet, or a hardware wallet) where you hold your own keys.</p>
+              </div>
+            </li>
+            <li class="checklist-item">
+              <button class="check" data-check="1" aria-pressed="false" aria-label="Mark step 2 complete">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5 9-10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+              <div>
+                <p class="check-title">Back up your recovery phrase</p>
+                <p class="check-text">Write it down offline. Never share it. Anyone with the phrase can spend your funds.</p>
+              </div>
+            </li>
+            <li class="checklist-item">
+              <button class="check" data-check="2" aria-pressed="false" aria-label="Mark step 3 complete">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5 9-10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+              <div>
+                <p class="check-title">Copy your receive address</p>
+                <p class="check-text">Paste it into the payment builder to generate your personal payment link.</p>
+              </div>
+            </li>
+            <li class="checklist-item">
+              <button class="check" data-check="3" aria-pressed="false" aria-label="Mark step 4 complete">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5 9-10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+              <div>
+                <p class="check-title">Publish your site on GitHub</p>
+                <p class="check-text">Deploy this dashboard for free with GitHub Pages and share your payment link.</p>
+              </div>
+            </li>
+          </ul>
+
+          <div class="progress-wrap">
+            <div class="progress-labels">
+              <span>Setup progress</span>
+              <span id="progressText">0 / 4</span>
+            </div>
+            <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0" id="progressBar">
+              <div class="progress-fill" id="progressFill"></div>
+            </div>
+          </div>
+
+          <div class="safety-note">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="flex-shrink:0;margin-top:2px"><circle cx="12" cy="12" r="9" stroke="#F7C948" stroke-width="1.6"/><path d="M12 7v5l3 2" stroke="#F7C948" stroke-width="1.6" stroke-linecap="round"/></svg>
+            <p><strong>Safety first.</strong> BananaBit never asks for your private keys or recovery phrase. Only use your public receiving address.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MINING SIMULATOR -->
+    <section class="section section--dark" id="mining">
+      <div class="section-header">
+        <p class="eyebrow"><span class="eyebrow-dot"></span>Mining simulator</p>
+        <h2>See how mining metrics look.</h2>
+        <p class="section-lead">This is an <strong>educational simulation</strong> that visualizes hashrate, blocks, and rewards. It does not perform real Bitcoin mining and does not generate real income.</p>
+      </div>
+
+      <div class="sim-layout">
+        <div class="card card--dark">
+          <div class="card-header">
+            <h3>Simulator controls</h3>
+            <span class="sim-status sim-status--off" id="simStatusBadge"><span class="sim-status-dot"></span><span id="simStatusText">Stopped</span></span>
+          </div>
+
+          <div class="sim-controls">
+            <label class="field">
+              <span class="field-label">Simulated plan</span>
+              <select class="field-input field-select" id="planSelect">
+                <option value="10">Starter â€” 10 GH/s (demo)</option>
+                <option value="50" selected>Booster â€” 50 GH/s (demo)</option>
+                <option value="150">Pro â€” 150 GH/s (demo)</option>
+                <option value="500">Ultra â€” 500 GH/s (demo)</option>
+              </select>
+            </label>
+            <label class="field">
+              <span class="field-label">Demo BTC price (USD)</span>
+              <input class="field-input" id="btcPrice" type="number" min="1" step="100" value="100000">
+            </label>
+          </div>
+
+          <div class="sim-actions">
+            <button class="btn btn-primary" id="startSimBtn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l11 7-11 7V5z"/></svg>
+              Start simulation
+            </button>
+            <button class="btn btn-ghost btn-ghost--light" id="resetSimBtn">Reset</button>
+          </div>
+
+          <div class="sim-disclaimer">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="flex-shrink:0;margin-top:2px"><path d="M12 8v5M12 16h.01" stroke="#F7C948" stroke-width="1.8" stroke-linecap="round"/><path d="M10.3 4.5l-7.4 13A2 2 0 004.6 20.5h14.8a2 2 0 001.7-3l-7.4-13a2 2 0 00-3.4 0z" stroke="#F7C948" stroke-width="1.6"/></svg>
+            <p><strong>Simulation only.</strong> Real Bitcoin mining requires specialized hardware, electricity, and pool configuration. This demo shows numbers for learning and UI purposes â€” no real BTC is mined.</p>
+          </div>
+        </div>
+
+        <div class="sim-stats">
+          <div class="stat-card">
+            <p class="stat-card-label">Simulated hashrate</p>
+            <p class="stat-card-value" id="simHashrate">0 GH/s</p>
+            <p class="stat-card-sub" id="simPlanName">Booster plan</p>
+          </div>
+          <div class="stat-card">
+            <p class="stat-card-label">Simulated earnings</p>
+            <p class="stat-card-value" id="simEarnings">0.00000000</p>
+            <p class="stat-card-sub">BTC (demo)</p>
+          </div>
+          <div class="stat-card">
+            <p class="stat-card-label">USD equivalent</p>
+            <p class="stat-card-value" id="simUsd">$0.00</p>
+            <p class="stat-card-sub">at demo price</p>
+          </div>
+          <div class="stat-card">
+            <p class="stat-card-label">Blocks found (demo)</p>
+            <p class="stat-card-value" id="simBlocks">0</p>
+            <p class="stat-card-sub">simulated events</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card card--dark sim-log-card">
+        <div class="card-header">
+          <h3>Activity log</h3>
+          <span class="card-tag">Live feed</span>
+        </div>
+        <div class="sim-log" id="simLog" aria-live="polite" aria-label="Mining simulation activity log">
+          <p class="log-empty">Press â€œStart simulationâ€ to see demo mining activity.</p>
+        </div>
+      </div>
+    </section>    <!-- GITHUB INTEGRATION -->
+    <section class="section" id="github">
+      <div class="section-header">
+        <p class="eyebrow"><span class="eyebrow-dot"></span>GitHub integration</p>
+        <h2>Connect your project, live.</h2>
+        <p class="section-lead">Point BananaBit at any public GitHub repository to display real stats. When you publish this site to your own repo, it becomes your project's home base.</p>
+      </div>
+
+      <div class="github-layout">
+        <div class="card">
+          <div class="card-header">
+            <h3>Repository lookup</h3>
+            <span class="card-tag">Live API</span>
+          </div>
+          <p class="card-desc">Enter a public repository in <code>owner/repo</code> format (or paste a GitHub URL). Data is fetched directly from the public GitHub API.</p>
+
+          <label class="field">
+            <span class="field-label">GitHub repository</span>
+            <input class="field-input" id="repoInput" type="text" placeholder="owner/repo (e.g. bitcoin/bitcoin)" autocomplete="off" spellcheck="false">
+          </label>
+
+          <button class="btn btn-primary btn-full" id="loadRepoBtn">Load repository</button>
+          <p class="form-note" id="repoNote" role="status" aria-live="polite"></p>
+
+          <div class="repo-stats">
+            <div class="repo-stat">
+              <p class="repo-stat-label">Stars</p>
+              <p class="repo-stat-value" id="repoStars">â€”</p>
+            </div>
+            <div class="repo-stat">
+              <p class="repo-stat-label">Forks</p>
+              <p class="repo-stat-value" id="repoForks">â€”</p>
+            </div>
+            <div class="repo-stat">
+              <p class="repo-stat-label">Open issues</p>
+              <p class="repo-stat-value" id="repoIssues">â€”</p>
+            </div>
+            <div class="repo-stat">
+              <p class="repo-stat-label">Language</p>
+              <p class="repo-stat-value small" id="repoLanguage">â€”</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card card--accent">
+          <div class="card-header">
+            <h3>Repository details</h3>
+            <span class="card-tag card-tag--green">Connected</span>
+          </div>
+
+          <div class="repo-meta">
+            <div class="repo-meta-row">
+              <span class="repo-meta-key">Name</span>
+              <span class="repo-meta-val" id="repoName">â€”</span>
+            </div>
+            <div class="repo-meta-row">
+              <span class="repo-meta-key">Description</span>
+              <span class="repo-meta-val" id="repoDesc">Load a repository to see its details.</span>
+            </div>
+            <div class="repo-meta-row">
+              <span class="repo-meta-key">Latest commit</span>
+              <span class="repo-meta-val" id="repoCommit">â€”</span>
+            </div>
+            <div class="repo-meta-row">
+              <span class="repo-meta-key">Last push</span>
+              <span class="repo-meta-val" id="repoUpdated">â€”</span>
+            </div>
+            <div class="repo-meta-row">
+              <span class="repo-meta-key">URL</span>
+              <span class="repo-meta-val"><a id="repoLink" href="https://github.com/" target="_blank" rel="noopener noreferrer">â€”</a></span>
+            </div>
+          </div>
+
+          <div class="repo-link-btn">
+            <a class="btn btn-ghost" id="openRepoBtn" href="https://github.com/new" target="_blank" rel="noopener noreferrer">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 19c-4 1-4-2-5.5-2.5M14.5 21v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 00-1.3-3.2 4.2 4.2 0 00-.1-3.2S17.1 2.8 14.5 4.5a12.3 12.3 0 00-6.2 0C5.7 2.8 4.7 3.1 4.7 3.1a4.2 4.2 0 00-.1 3.2A4.6 4.6 0 003.3 9.5c0 4.6 2.7 5.7 5.5 6-.6.5-.6 1.2-.5 2V21" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Create your own repo
+            </a>
+          </div>
+
+          <div class="safety-note" style="margin-top:24px;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="flex-shrink:0;margin-top:2px"><circle cx="12" cy="12" r="9" stroke="#7dd3fc" stroke-width="1.6"/><path d="M12 7v2M12 11v6" stroke="#7dd3fc" stroke-width="1.6" stroke-linecap="round"/></svg>
+            <p><strong>Tip:</strong> After you push this project to GitHub, come back and enter <code>your-username/your-repo</code> to see your own stats here.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GET STARTED -->
+    <section class="section section--dark" id="start">
+      <div class="section-header">
+        <p class="eyebrow"><span class="eyebrow-dot"></span>Get started</p>
+        <h2>Make it yours in 3 steps.</h2>
+        <p class="section-lead">This is a static site â€” no servers, no build step. Customize it, push it to GitHub, and turn on GitHub Pages for free hosting.</p>
+      </div>
+
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <h3>Customize</h3>
+          <p>Edit <code>index.html</code> to add your name, your Bitcoin address, and your repo. Tweak colors and text in <code>styles.css</code>.</p>
+          <div class="code-block"><span class="cm"># your project files</span>
+index.html   <span class="cm">â€” content &amp; layout</span>
+styles.css   <span class="cm">â€” theme &amp; styles</span>
+app.js       <span class="cm">â€” dashboard logic</span></div>
+        </div>
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <h3>Push to GitHub</h3>
+          <p>Create a new GitHub repository and push this folder. The included workflow can deploy it automatically.</p>
+          <div class="code-block"><span class="cmd">git init</span>
+<span class="cmd">git add .</span>
+<span class="cmd">git commit -m "Initial BananaBit site"</span>
+<span class="cmd">git branch -M main</span>
+<span class="cmd">git remote add origin</span> &lt;your-repo-url&gt;
+<span class="cmd">git push -u origin main</span></div>
+        </div>
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <h3>Go live</h3>
+          <p>In your GitHub repo, go to <strong>Settings â†’ Pages</strong> and set the source to <strong>GitHub Actions</strong>. Your site will be live on a free <code>github.io</code> URL.</p>
+          <div class="code-block"><span class="cm"># your site will be at:</span>
+https://&lt;username&gt;.github.io/&lt;repo&gt;/
+
+<span class="cm"># then share your BitPay link</span>
+<span class="cm"># and start accepting BTC payments</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a class="brand" href="#top" aria-label="BananaBit home">
+          <span class="brand-mark" aria-hidden="true">â‚¿</span>
+          <span class="brand-name">Banana<span class="brand-accent">Bit</span></span>
+        </a>
+        <p class="footer-tagline">An open-source Bitcoin dashboard template with BitPay payment tools, a mining simulator, and GitHub integration. Built to be owned by you.</p>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col">
+          <h4>Product</h4>
+          <a href="#wallet">Wallet tools</a>
+          <a href="#mining">Mining sim</a>
+          <a href="#github">GitHub</a>
+          <a href="#start">Get started</a>
+        </div>
+        <div class="footer-col">
+          <h4>Resources</h4>
+          <a href="https://bitpay.com/" target="_blank" rel="noopener noreferrer">BitPay</a>
+          <a href="https://bitcoin.org/en/getting-started" target="_blank" rel="noopener noreferrer">Bitcoin.org</a>
+          <a href="https://docs.github.com/en/pages" target="_blank" rel="noopener noreferrer">GitHub Pages</a>
+        </div>
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <a href="LICENSE">MIT License</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>Â© 2026 BananaBit. Released under the <a href="LICENSE">MIT License</a>.</p>
+      <p><strong>Disclaimer:</strong> This site is a template/demo. The mining feature is a simulation only and does not mine real Bitcoin or generate income. Nothing here is financial advice.</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
+
